@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motu Patlu Fashion Hub</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4b3bb5"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--ink:#1f2340;--mut:#6b7090;--bg:#f4f3fb;--card:#fff;--br:#e6e4f4;--pri:#4b3bb5;--pri2:#7a4de0;--org:#ff8a1f;--grn:#16a34a;--red:#dc2626}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:60px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+header{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:16px 0 0;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #4b3bb544}
+h1{font-size:21px;letter-spacing:.2px}header small{opacity:.85}
+.tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto}
+.tabs button{flex:1;min-width:max-content;background:none;border:0;color:#ffffffbb;padding:11px 14px;font:600 14px inherit;font-family:inherit;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button.on{color:#fff;border-color:var(--org)}
+main{padding-top:16px}
+h2{font-size:16px;margin:18px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:14px;box-shadow:0 1px 3px #1f234010}
+.stat b{display:block;font-size:30px;margin-top:4px}
+.stat span{font-size:13px;color:var(--mut)}
+.s1{border-top:4px solid var(--red)}.s2{border-top:4px solid var(--grn)}.s3{border-top:4px solid var(--pri)}.s4{border-top:4px solid var(--org)}
+.two{display:grid;gap:12px}@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.bar i{display:block;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--pri),var(--pri2));min-width:3px}
+.bar em{font-style:normal;min-width:110px}.bar u{text-decoration:none;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--br);font-size:14px}
+.row:last-child{border:0}.in{color:var(--grn);font-weight:700}.out{color:var(--red);font-weight:700}
+.mut{color:var(--mut);font-size:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
+.chip{border:1px solid var(--br);background:#fff;border-radius:99px;padding:7px 13px;font:600 13px inherit;font-family:inherit;white-space:nowrap;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--br);border-radius:10px;font:15px inherit;font-family:inherit;background:#fff;color:var(--ink)}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.pc{margin-bottom:10px}
+.ph{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.tag{display:inline-block;font-size:11px;background:#ece9fb;color:var(--pri);border-radius:6px;padding:2px 7px;margin:0 5px 0 6px;font-weight:600}.tag.c{background:#fff1e3;color:#b85c00}
+.tot{font-size:12px;color:var(--mut);white-space:nowrap}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:12px}
+.sz{border:1px solid var(--br);border-radius:12px;padding:8px;text-align:center;background:#fafaff}
+.sz.l{background:#fff7ed;border-color:#fdba74}.sz.z{background:#fef2f2;border-color:#fca5a5}
+.sl{font-weight:700;font-size:13px;margin-bottom:6px}
+.ctl{display:flex;align-items:center;justify-content:space-between}
+.ctl b{font-size:20px}
+.ctl button{width:36px;height:36px;border-radius:10px;border:0;font-size:22px;font-weight:700;color:#fff;cursor:pointer;line-height:1}
+.ctl .m{background:var(--red)}.ctl .p{background:var(--grn)}.ctl button:active{transform:scale(.92)}
+.del{margin-top:12px;background:none;border:0;color:var(--mut);font-size:12px;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--org),#ff6a00);color:#fff;border:0;border-radius:12px;padding:13px 18px;font:700 15px inherit;font-family:inherit;cursor:pointer;width:100%;margin-top:16px}
+.btn.s{width:auto;margin:0;padding:9px 14px;font-size:13px;background:var(--pri)}
+.si{display:flex;align-items:center;gap:8px;border:1px solid var(--br);border-radius:10px;padding:6px 8px;background:#fff}
+.si span{font-weight:700;min-width:42px}.si input{padding:7px;border:0}
+.szs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.empty{text-align:center;padding:30px 10px;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#1f2340;color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;transition:.25s;z-index:9;opacity:0;max-width:92%}
+#toast.on{transform:translate(-50%,0);opacity:1}
+#warn{background:#fef3c7;color:#92400e;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:12px}
+footer{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.brand{display:flex;align-items:center;gap:10px}header{padding-bottom:12px}
+#logo{width:46px;height:46px;border-radius:14px;background:#ffffff2e;display:grid;place-items:center;flex:none;overflow:hidden}
+#logo img{width:100%;height:100%;object-fit:cover}#logo svg{width:100%;padding:3px;animation:bob 2.4s ease-in-out infinite}
+.eyes{transform-origin:50px 56px;animation:blink 4s infinite}
+.hero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#fff,#ece6ff);border:1px solid var(--br);border-radius:18px;padding:14px;margin-bottom:12px;animation:up .45s both}
+.hero h2{margin:0 0 2px;font-size:19px}.hero p{color:var(--mut);font-size:13px}
+.mas{width:76px;flex:none;animation:bob 2.4s ease-in-out infinite}.mas svg{width:100%;display:block}
+.stat{animation:up .5s both}.grid .stat:nth-child(2){animation-delay:.07s}.grid .stat:nth-child(3){animation-delay:.14s}.grid .stat:nth-child(4){animation-delay:.21s}
+.pc{padding:0;overflow:hidden;animation:up .4s both}.pc .ph{padding:12px;align-items:center;cursor:pointer}
+.th{width:54px;height:54px;border-radius:13px;object-fit:cover;flex:none}
+.ph0{display:grid;place-items:center;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:800;font-size:22px}
+.pn{flex:1;min-width:0}.pn b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.tot{text-align:right}.tot b{font-size:19px;color:var(--ink)}
+.chv{display:block;transition:.25s;font-size:18px;line-height:.5;margin-top:4px}.open .chv{transform:rotate(180deg)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px}
+.pc .sg{padding:0 12px;margin-top:2px;animation:up .25s both}
+.acts{display:flex;justify-content:space-between;align-items:center;padding:6px 12px 10px}.acts .del{margin:0;padding:8px 0;cursor:pointer}
+.btn{box-shadow:0 6px 16px #ff8a1f55}
+@media(max-width:699px){.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #1f23401f;z-index:8}
+.tabs button{color:var(--mut);font-size:12px;padding:8px 2px;border:0;min-width:0}.tabs button.on{color:var(--pri);border:0}body{padding-bottom:84px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><div id="logo"></div><div><h1>Motu Patlu Fashion Hub</h1><small id="dt"></small></div></div>
+<nav class="tabs" id="tabs">
+<button data-t="dash">📊 Dashboard</button><button data-t="stock">📦 Stock</button><button data-t="add">➕ Add</button><button data-t="log">🧾 History</button>
+</nav></div></header>
+
+<main class="wrap">
+<div id="warn" hidden>⚠️ Is browser mein data save nahi ho pa raha. File ko Chrome mein seedha khol kar chalao, warna data band karte hi ud jayega.</div>
+
+<section id="v-dash"></section>
+
+<section id="v-stock" hidden>
+<div class="chips" id="chips"></div>
+<input id="q" placeholder="🔍 Product ka naam search karo" oninput="renderStock()">
+<div id="plist" style="margin-top:12px"></div>
+</section>
+
+<section id="v-add" hidden>
+<div class="card">
+<label class="f">Product ka naam</label><input id="n" placeholder="jaise: Slim Fit Blue Jeans">
+<label class="f">Product ki photo (optional)</label><input id="ph" type="file" accept="image/*"><label class="f">Category</label><select id="c" onchange="drawSizes()"></select>
+<label class="f">Color (optional)</label><input id="col" placeholder="jaise: Blue, Black">
+<label class="f">Size-wise kitna stock aaya (jo size nahi hai use khali chhod do)</label>
+<div class="szs" id="szs"></div>
+<label class="f">Doosra size (optional)</label>
+<div style="display:flex;gap:8px"><input id="cs" placeholder="Size jaise 42"><input id="cq" type="number" min="0" placeholder="Qty"></div>
+<button class="btn" onclick="addProduct()">✅ Product Save karo</button>
+</div></section>
+
+<section id="v-log" hidden><div class="card" id="hist"></div></section>
+
+<footer>
+<button class="btn s" onclick="exp()">⬇️ Backup lo</button>
+<button class="btn s" onclick="$('imp').click()">⬆️ Backup restore</button>
+<input type="file" id="imp" accept=".json" hidden onchange="imp(this)">
+<button class="btn s" onclick="$('lg').click()">🖼 Shop logo</button><input type="file" id="lg" accept="image/*" hidden onchange="setLogo(this)"><span class="mut">Roz ya hafte mein ek baar backup zaroor lo.</span>
+</footer>
+</main>
+<div id="toast"></div>
+
+<script>
+const K='mpfh_v1',LOW=2;
+const SZ={S:['S','M','L','XL','XXL'],W:['28','30','32','34','36','38','40'],SH:['6','7','8','9','10','11'],K:['1-2Y','3-4Y','5-6Y','7-8Y','9-10Y','11-12Y'],F:['Free']};
+const CATS={'Shirt':'S','T-Shirt':'S','Jeans':'W','Trouser / Pant':'W','Lower / Track Pant':'S','Shorts':'S','Jacket / Hoodie':'S','Kurta':'S','Ladies Wear':'S','Kids Wear':'K','Innerwear':'S','Socks':'F','Shoes':'SH','Sandal / Chappal':'SH','Belt / Wallet / Cap':'F','Other':'F'};
+let S={products:[],log:[]},tab='dash',cat='All',armed=null;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tot=p=>Object.values(p.sizes).reduce((a,b)=>a+b,0);
+const day=t=>new Date(t).toDateString();
+const tm=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+function load(){try{const r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){$('warn').hidden=false}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){$('warn').hidden=false}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1700)}
+function go(t){tab=t;['dash','stock','add','log'].forEach(x=>$('v-'+x).hidden=x!==t);
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+if(t==='dash')renderDash();if(t==='stock')renderStock();if(t==='add')drawSizes();if(t==='log')renderLog();window.scrollTo(0,0)}
+function logRow(l,full){return `<div class="row"><div>${esc(l.n)} <span class="mut">· ${esc(l.sz)}</span></div><div>${l.d>0?`<span class="in">+${l.d} aaya</span>`:`<span class="out">${-l.d} bika</span>`} <span class="mut">${full?new Date(l.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' ':''}${tm(l.t)}</span></div></div>`}
+function renderDash(){
+const td=new Date().toDateString(),L=S.log.filter(l=>day(l.t)===td);
+const sold=L.filter(l=>l.d<0).reduce((a,l)=>a-l.d,0),inn=L.filter(l=>l.d>0).reduce((a,l)=>a+l.d,0);
+const all=S.products.reduce((a,p)=>a+tot(p),0),lows=[];
+S.products.forEach(p=>Object.entries(p.sizes).forEach(([sz,q])=>{if(q<=LOW)lows.push({p,sz,q})}));lows.sort((a,b)=>a.q-b.q);
+const cs={};S.products.forEach(p=>cs[p.cat]=(cs[p.cat]||0)+tot(p));
+const mx=Math.max(1,...Object.values(cs));
+if(!S.products.length){$('v-dash').innerHTML=`<div class="card empty"><div class="mas" style="margin:0 auto 6px;width:90px">${MAS}</div><h2>Swagat hai, Motu Patlu Fashion Hub!</h2><p>Abhi koi product nahi hai. Pehla product add karke shuru karo.</p><button class="btn" onclick="go('add')">➕ Pehla Product Add karo</button></div>`;return}
+$('v-dash').innerHTML=hero()+`<div class="grid">
+<div class="card stat s1"><span>Aaj bika (pcs)</span><b>${sold}</b></div>
+<div class="card stat s2"><span>Aaj stock aaya (pcs)</span><b>${inn}</b></div>
+<div class="card stat s3"><span>Total stock (pcs)</span><b>${all}</b></div>
+<div class="card stat s4"><span>Low / khatam sizes</span><b>${lows.length}</b></div></div>
+<div class="two"><div><h2>Category-wise stock</h2><div class="card">${Object.entries(cs).sort((a,b)=>b[1]-a[1]).map(([c,q])=>`<div class="bar"><em>${esc(c)}</em><i style="width:${q/mx*100}%"></i><u>${q}</u></div>`).join('')}</div></div>
+<div><h2>⚠️ Jaldi mangwao</h2><div class="card">${lows.length?lows.slice(0,8).map(x=>`<div class="row"><div>${esc(x.p.name)} <span class="mut">· ${esc(x.sz)}</span></div><div class="${x.q?'':'out'}">${x.q?x.q+' bacha':'khatam'}</div></div>`).join(''):'<div class="mut">Sab size ka stock theek hai ✅</div>'}</div></div></div>
+<h2>Aaj ki activity</h2><div class="card">${S.log.length?S.log.slice(-8).reverse().map(l=>logRow(l,true)).join(''):'<div class="mut">Abhi koi entry nahi.</div>'}</div>`}
+function renderChips(){$('chips').innerHTML=['All',...Object.keys(CATS)].map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';renderChips();renderStock()">${c}</button>`).join('')}
+function renderStock(){renderChips();const q=$('q').value.trim().toLowerCase();
+const ps=S.products.filter(p=>(cat==='All'||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)));
+if(!ps.length){$('plist').innerHTML='<div class="card empty">Koi product nahi mila. "Add" se naya daalo.</div>';return}
+$('plist').innerHTML=ps.map((p,i)=>{const o=OPEN.has(p.id),pre=SZ[CATS[p.cat]]||[];
+const ks=Object.keys(p.sizes).sort((a,b)=>{const x=pre.indexOf(a),y=pre.indexOf(b);return (x<0?99:x)-(y<0?99:y)||a.localeCompare(b,undefined,{numeric:true})});
+const low=Object.values(p.sizes).some(n=>n<=LOW),im=getImg(p.id);
+return `<div class="card pc ${o?'open':''}" style="animation-delay:${Math.min(i,8)*40}ms"><div class="ph" onclick="tg('${p.id}')">${im?`<img class="th" src="${im}">`:`<div class="th ph0">${esc((p.name[0]||'?').toUpperCase())}</div>`}<div class="pn"><b>${esc(p.name)}${low?'<span class="dot"></span>':''}</b><div class="mut">${esc(p.cat)}${p.color?' · '+esc(p.color):''}</div></div><div class="tot"><b>${tot(p)}</b> <span class="mut">pcs</span><span class="chv">⌄</span></div></div>
+${o?`<div class="sg">${ks.map(s=>{const n=p.sizes[s];return `<div class="sz ${n===0?'z':n<=LOW?'l':''}"><div class="sl">${esc(s)}</div><div class="ctl"><button class="m" onclick="adj('${p.id}','${esc(s)}',-1)">−</button><b>${n}</b><button class="p" onclick="adj('${p.id}','${esc(s)}',1)">+</button></div></div>`}).join('')}</div>
+<div class="acts"><label class="del">📷 Photo badlo<input type="file" accept="image/*" hidden onchange="setImg('${p.id}',this)"></label><button class="del" onclick="del('${p.id}')">${armed===p.id?'⚠️ Pakka delete? Dobara dabao':'🗑 Delete'}</button></div>`:''}</div>`}).join('')}
+function adj(pid,sz,d){const p=S.products.find(x=>x.id===pid);if(!p)return;const q=(p.sizes[sz]||0)+d;
+if(q<0)return toast('Stock 0 hai, isse kam nahi ho sakta');
+p.sizes[sz]=q;S.log.push({t:Date.now(),pid,n:p.name,sz,d});if(S.log.length>3000)S.log=S.log.slice(-3000);
+save();renderStock();toast(d>0?`➕ ${p.name} (${sz}) maal aaya`:`➖ ${p.name} (${sz}) bik gaya`)}
+function del(id){if(armed!==id){armed=id;renderStock();return}S.products=S.products.filter(p=>p.id!==id);try{localStorage.removeItem('mpfh_img_'+id)}catch(e){}OPEN.delete(id);armed=null;save();renderStock();toast('Product delete ho gaya')}
+function drawSizes(){$('szs').innerHTML=SZ[CATS[$('c').value]].map(s=>`<label class="si"><span>${s}</span><input type="number" min="0" data-s="${s}" placeholder="0"></label>`).join('')}
+async function addProduct(){const name=$('n').value.trim(),c=$('c').value,color=$('col').value.trim(),sizes={};
+if(!name)return toast('Product ka naam likho');
+document.querySelectorAll('#szs input').forEach(i=>{if(i.value!=='')sizes[i.dataset.s]=Math.max(0,parseInt(i.value)||0)});
+const cs=$('cs').value.replace(/[^\w\-\/. ]/g,'').trim();if(cs)sizes[cs]=Math.max(0,parseInt($('cq').value)||0);
+if(!Object.keys(sizes).length)return toast('Kam se kam ek size ka stock daalo');
+let p=S.products.find(x=>x.cat===c&&x.name.toLowerCase()===name.toLowerCase()&&(x.color||'').toLowerCase()===color.toLowerCase());
+if(!p){p={id:'p'+Date.now()+Math.floor(Math.random()*999),name,cat:c,color,sizes:{}};S.products.push(p)}
+Object.entries(sizes).forEach(([s,q])=>{p.sizes[s]=(p.sizes[s]||0)+q;if(q>0)S.log.push({t:Date.now(),pid:p.id,n:p.name,sz:s,d:q})});
+const f=$('ph').files[0];if(f)putImg(p.id,await rs(f,260));save();['n','col','cs','cq','ph'].forEach(i=>$(i).value='');cat=c;go('stock');toast('Product save ho gaya ✅')}
+function renderLog(){const l=S.log.slice(-100).reverse();$('hist').innerHTML=l.length?l.map(x=>logRow(x,true)).join(''):'<div class="empty">Abhi koi record nahi.</div>'}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,imgs:Object.fromEntries(S.products.map(p=>[p.id,getImg(p.id)]).filter(x=>x[1]))})],{type:'application/json'}));a.download='motu-patlu-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Backup download ho raha hai')}
+function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.products))throw 0;S={products:d.products,log:d.log||[]};Object.entries(d.imgs||{}).forEach(([k,v])=>putImg(k,v));save();go(tab);toast('Backup restore ho gaya ✅')}catch(e){toast('Ye backup file sahi nahi hai')}};r.readAsText(f);i.value=''}
+$('c').innerHTML=Object.keys(CATS).map(c=>`<option>${c}</option>`).join('');
+$('dt').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+const MAS=`<svg viewBox="0 0 100 100"><path d="M30 18 12 30l8 16 10-5v45h40V41l10 5 8-16-18-12Q50 34 30 18Z" fill="#fff" stroke="#ffd7a8" stroke-width="3" stroke-linejoin="round"/><g class="eyes"><circle cx="41" cy="56" r="4" fill="#1f2340"/><circle cx="59" cy="56" r="4" fill="#1f2340"/></g><path d="M42 68Q50 77 58 68" stroke="#1f2340" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="34" cy="66" r="4" fill="#ff8a1f" opacity=".5"/><circle cx="66" cy="66" r="4" fill="#ff8a1f" opacity=".5"/></svg>`;
+const OPEN=new Set();
+function tg(id){OPEN.has(id)?OPEN.delete(id):OPEN.add(id);armed=null;renderStock()}
+function rs(f,m){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.72))};i.src=URL.createObjectURL(f)})}
+function getImg(id){try{return localStorage.getItem('mpfh_img_'+id)||''}catch(e){return ''}}
+function putImg(id,d){try{localStorage.setItem('mpfh_img_'+id,d)}catch(e){toast('Photo save nahi hui, jagah kam hai')}}
+function setImg(id,i){const f=i.files[0];if(f)rs(f,260).then(d=>{putImg(id,d);renderStock();toast('Photo lag gayi 📷')})}
+function drawLogo(){let d='';try{d=localStorage.getItem('mpfh_logo')||''}catch(e){}$('logo').innerHTML=d?`<img src="${d}">`:MAS}
+function setLogo(i){const f=i.files[0];if(f)rs(f,160).then(d=>{try{localStorage.setItem('mpfh_logo',d)}catch(e){}drawLogo();toast('Logo lag gaya ✅')})}
+function hero(){const h=new Date().getHours();return `<div class="hero"><div class="mas">${MAS}</div><div><h2>${h<12?'Good morning':h<17?'Namaste':'Good evening'}! 👋</h2><p>Aaj ka poora hisaab ek nazar mein</p></div></div>`}
+drawLogo();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js');
+load();go('dash');
+</script>
+</body>
+</html>
